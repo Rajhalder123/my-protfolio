@@ -1,6 +1,5 @@
 import React, { useEffect, useRef, useState } from 'react';
 import {
-  Maximize2,
   ZoomIn,
   ZoomOut,
   RotateCw,
@@ -199,7 +198,7 @@ const TAG_OFFSETS = {
 // Target angles for dynamic corridor dancing
 const CORRIDOR_ANGLES = {
   mt5: { rotY: -0.92, rotX: 0.58 },    // New York NY4 <-> London LD4
-  crm: { rotY: -2.45, rotX: 0.36 },    // Dubai DX1 <-> Mumbai BKC <-> Tokyo TY2
+  crm: { rotY: -1.85, rotX: 0.28 },    // Dubai DX1 <-> Mumbai BKC <-> Tokyo TY2
   crypto: { rotY: -3.20, rotX: 0.30 }, // Tokyo TY2 <-> Singapore SG1 <-> Hong Kong
   all: { rotY: 0, rotX: 0.22 }
 };
@@ -470,8 +469,8 @@ export default function GlobalTradingMesh() {
     let lastMouseY = 0;
     let velX = 0.005;
     let velY = 0;
-    let rotY = 0;
-    let rotX = 0.22;
+    let rotY = CORRIDOR_ANGLES.all.rotY;
+    let rotX = CORRIDOR_ANGLES.all.rotX;
 
     const onMouseDown = (e) => {
       isDragging = true;
@@ -592,7 +591,7 @@ export default function GlobalTradingMesh() {
       const radius = baseRadius * zoomRef.current;
 
       const centerX = inFull ? Math.max(width * 0.58, 480) : width / 2;
-      const centerY = inFull ? height * 0.48 : height * 0.44;
+      const centerY = inFull ? height * 0.48 : height * 0.48;
 
       // 3D Matrix Projection Function
       function project(p) {
@@ -948,12 +947,17 @@ export default function GlobalTradingMesh() {
     const angle = CORRIDOR_ANGLES[modeKey] || CORRIDOR_ANGLES.all;
     targetRotRef.current = { ...angle };
 
-    if (modeKey === 'mt5') {
-      setActiveBridgeModal(BRIDGE_MODAL_DATA.mt5);
-    } else if (modeKey === 'crm') {
-      setActiveBridgeModal(BRIDGE_MODAL_DATA.crm);
-    } else if (modeKey === 'crypto') {
-      setActiveBridgeModal(BRIDGE_MODAL_DATA.crypto);
+    // Only show bridge modal in full view mode
+    if (isFullView) {
+      if (modeKey === 'mt5') {
+        setActiveBridgeModal(BRIDGE_MODAL_DATA.mt5);
+      } else if (modeKey === 'crm') {
+        setActiveBridgeModal(BRIDGE_MODAL_DATA.crm);
+      } else if (modeKey === 'crypto') {
+        setActiveBridgeModal(BRIDGE_MODAL_DATA.crypto);
+      } else {
+        setActiveBridgeModal(null);
+      }
     } else {
       setActiveBridgeModal(null);
     }
@@ -1057,96 +1061,9 @@ export default function GlobalTradingMesh() {
                 );
               })}
             </div>
-
-            <button
-              className="globe-fullview-btn"
-              onClick={() => setIsFullView(true)}
-              title="Open Full View of Global Mesh"
-              type="button"
-            >
-              <Maximize2 size={13} />
-              <span>Full View</span>
-            </button>
           </div>
 
-          {/* Hero Floating Bridge Modal */}
-          {activeBridgeModal && !heroCardDismissed && (
-            <div className="globe-hero-bridge-card">
-              <div className="gbm-header">
-                <div className="gbm-title-wrap">
-                  <span className="gbm-mode-badge">
-                    <span className="live-pulse-dot" style={{ backgroundColor: activeBridgeModal.themeColor }} />
-                    <span>{activeBridgeModal.badge}</span>
-                  </span>
-                  <div className="gbm-corridor font-mono">{activeBridgeModal.corridor}</div>
-                </div>
-                <button
-                  className="gbm-close-btn"
-                  onClick={() => setHeroCardDismissed(true)}
-                  title="Dismiss Terminal Card"
-                  type="button"
-                >
-                  <X size={14} />
-                </button>
-              </div>
 
-              {simulationToast && (
-                <div className="gbm-toast-banner">
-                  <Check size={12} />
-                  <span>{simulationToast}</span>
-                </div>
-              )}
-
-              <div className="gbm-body">
-                <div className="gbm-metrics-strip">
-                  <div className="gbm-metric-pill">
-                    <span className="m-lbl">PING:</span>
-                    <span className="m-val text-brand font-mono">
-                      {isPinging ? '...' : `${currentPing}ms`}
-                    </span>
-                  </div>
-                  <div className="gbm-metric-pill">
-                    <span className="m-lbl">STATUS:</span>
-                    <span className="m-val text-green font-mono">CONNECTED</span>
-                  </div>
-                  <div className="gbm-metric-pill">
-                    <span className="m-lbl">LOSS:</span>
-                    <span className="m-val text-green font-mono">0.00%</span>
-                  </div>
-                </div>
-
-                <div className="gbm-steps-list">
-                  {activeBridgeModal.steps.slice(0, 3).map((st, i) => (
-                    <div key={i} className="gbm-step-item">
-                      <span className="step-num font-mono">0{i + 1}</span>
-                      <span className="step-txt font-mono">{st}</span>
-                      <Check size={11} className="step-ok text-green" />
-                    </div>
-                  ))}
-                </div>
-
-                <div className="gbm-actions">
-                  <button
-                    className="gbm-ping-btn"
-                    onClick={handleTestPing}
-                    disabled={isPinging}
-                    type="button"
-                  >
-                    <RefreshCw size={12} className={isPinging ? 'spin-icon' : ''} />
-                    <span>{isPinging ? '...' : 'Ping Test'}</span>
-                  </button>
-                  <button
-                    className="gbm-action-sim"
-                    onClick={handleSimulateAction}
-                    type="button"
-                  >
-                    <Zap size={12} />
-                    <span>{activeBridgeModal.actionLabel}</span>
-                  </button>
-                </div>
-              </div>
-            </div>
-          )}
         </>
       )}
 

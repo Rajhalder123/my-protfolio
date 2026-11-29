@@ -19,41 +19,6 @@ export default function CourseProgram({ onOpenCheckout }) {
     setActiveModule(activeModule === idx ? null : idx);
   };
 
-  const projectMeta = [
-    {
-      title: "FXTrusts CRM Platform",
-      image: "/images/fintech-cover.webp",
-      badge: "YoForex Core CRM Architecture",
-      status: "Production Architecture",
-      url: null,
-      ctaText: "Request Architecture Blueprint"
-    },
-    {
-      title: "RTX 5 MetaTrader 5 Web Terminal",
-      image: "/images/rtx-web-terminal.webp",
-      badge: "14ms WebSocket Stream · MT5 Bridge",
-      status: "Live in Production",
-      url: "https://webterminal.orrnn.com/",
-      ctaText: "Launch Live Web Terminal"
-    },
-    {
-      title: "Yo4x Multi-Broker Trade Copier",
-      image: "/images/build-trading.webp",
-      badge: "Zero Double-Execution Guardrails",
-      status: "Production Engine",
-      url: null,
-      ctaText: "Request Execution Specs"
-    },
-    {
-      title: "DevPilot AI & Computer Vision Suite",
-      image: "/images/devpilot-home.webp",
-      badge: "Autonomous Next.js 16 SaaS · YOLOv8 CV",
-      status: "Live Platforms",
-      url: "https://dev-pilot-ai.vercel.app/",
-      ctaText: "Launch DevPilot AI SaaS"
-    }
-  ];
-
   return (
     <section className="section-wrapper section-wrapper--subtle" id="program">
       <div className="container">
@@ -64,14 +29,13 @@ export default function CourseProgram({ onOpenCheckout }) {
           </span>
           <h2 className="section-title">Production Systems &amp; Technical Architecture</h2>
           <p className="section-subtitle">
-            Real systems. Real code in production. Enterprise engineering spanning multi-tenant CRM portals, MetaTrader 5 bridges, and autonomous AI applications.
+            Real systems. Real engineering. Production-focused development across multi-tenant CRM platforms, trading infrastructure, prop-firm applications, and financial technology.
           </p>
         </div>
 
         <div className="modules-container">
           {program.map((mod, idx) => {
             const isOpen = activeModule === idx;
-            const meta = projectMeta[idx];
             return (
               <div key={idx} className={`module-card ${isOpen ? 'active' : ''}`}>
                 <div
@@ -86,7 +50,7 @@ export default function CourseProgram({ onOpenCheckout }) {
                     <div>
                       <h4 className="module-headline">{mod.title}</h4>
                       <p className="module-summary">
-                        {mod.lessons.length} Core Production Subsystems • Verified Architecture
+                        {mod.role}
                       </p>
                     </div>
                   </div>
@@ -98,24 +62,54 @@ export default function CourseProgram({ onOpenCheckout }) {
 
                 {isOpen && (
                   <div className="module-content-drawer">
+                    {/* Role & Verification Badge */}
+                    <div className="module-role-bar">
+                      <span className="module-role-pill">
+                        <ShieldCheck size={14} />
+                        <span><strong>Verified Scope:</strong> {mod.role}</span>
+                      </span>
+                      <span style={{ fontSize: '0.75rem', fontFamily: 'var(--font-mono)', color: 'var(--text-muted)' }}>
+                        Production System #{idx + 1}
+                      </span>
+                    </div>
+
+                    {/* System Summary Description */}
+                    <p className="module-desc-lead">
+                      {mod.desc}
+                    </p>
+
+                    {/* Core Engineering Tech Stack */}
+                    {mod.stack && (
+                      <div className="module-stack-row">
+                        <span className="module-stack-label">Core Engineering:</span>
+                        <div style={{ display: 'flex', flexWrap: 'wrap', gap: '6px' }}>
+                          {mod.stack.map((tech, tIdx) => (
+                            <span key={tIdx} className="module-tech-tag">
+                              {tech}
+                            </span>
+                          ))}
+                        </div>
+                      </div>
+                    )}
+
                     {/* Visual System Architecture Preview Card */}
-                    {meta && (
+                    {mod.image && (
                       <div className="system-preview-card">
                         <div className="system-preview-header">
                           <div style={{ display: 'flex', alignItems: 'center', gap: '8px' }}>
                             <span className="terminal-dot terminal-dot--green"></span>
-                            <span style={{ fontFamily: 'var(--font-mono)', fontSize: '0.78rem', color: '#cbd5e1', fontWeight: 600 }}>
-                              {meta.title}
+                            <span style={{ fontFamily: 'var(--font-mono)', fontSize: '0.8rem', color: '#cbd5e1', fontWeight: 600 }}>
+                              {mod.title}
                             </span>
                           </div>
                           <span style={{ fontFamily: 'var(--font-mono)', fontSize: '0.72rem', color: 'var(--brand)', background: 'rgba(154, 168, 58, 0.15)', padding: '3px 10px', borderRadius: '4px', fontWeight: 700 }}>
-                            {meta.badge}
+                            {mod.badge || mod.status}
                           </span>
                         </div>
 
                         <img
-                          src={meta.image}
-                          alt={meta.title}
+                          src={mod.image}
+                          alt={mod.title}
                           className="system-preview-image"
                         />
                       </div>
@@ -149,26 +143,13 @@ export default function CourseProgram({ onOpenCheckout }) {
                       <span style={{ fontSize: '0.8rem', color: 'var(--text-muted)' }}>
                         Implemented by Raj Halder · Rigorous test coverage &amp; operational monitoring
                       </span>
-                      {meta?.url ? (
-                        <a
-                          href={meta.url}
-                          target="_blank"
-                          rel="noopener noreferrer"
-                          className="btn btn-brand btn-sm"
-                          style={{ padding: '8px 16px', fontSize: '0.82rem' }}
-                        >
-                          <span>{meta.ctaText}</span>
-                          <ExternalLink size={13} />
-                        </a>
-                      ) : (
-                        <button
-                          onClick={onOpenCheckout}
-                          className="btn btn-outline btn-sm"
-                          style={{ padding: '8px 16px', fontSize: '0.82rem' }}
-                        >
-                          <span>{meta?.ctaText || 'Request System Architecture Deep Dive'}</span>
-                        </button>
-                      )}
+                      <button
+                        onClick={onOpenCheckout}
+                        className="btn btn-brand btn-sm"
+                        style={{ padding: '8px 18px', fontSize: '0.82rem' }}
+                      >
+                        <span>{mod.ctaText || 'Request Architecture Blueprint'}</span>
+                      </button>
                     </div>
                   </div>
                 )}

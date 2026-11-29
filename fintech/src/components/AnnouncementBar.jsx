@@ -1,6 +1,11 @@
-import React from 'react';
+import React, { useState } from 'react';
+import { X } from 'lucide-react';
 
 export default function AnnouncementBar({ onOpenCheckout }) {
+  const [isOpen, setIsOpen] = useState(true);
+
+  if (!isOpen) return null;
+
   return (
     <aside className="announcement-bar" aria-label="Professional Status Announcement">
       <div className="announcement-content">
@@ -16,6 +21,16 @@ export default function AnnouncementBar({ onOpenCheckout }) {
           Let's Connect
         </button>
       </div>
+
+      <button
+        onClick={() => setIsOpen(false)}
+        className="announcement-close-btn"
+        aria-label="Close announcement bar"
+        title="Close announcement"
+        type="button"
+      >
+        <X size={15} />
+      </button>
     </aside>
   );
 }

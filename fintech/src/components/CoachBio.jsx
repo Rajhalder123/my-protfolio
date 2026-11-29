@@ -1,5 +1,5 @@
 import React from 'react';
-import { Award, Users, TrendingUp, Calendar, CheckCircle2, ShieldCheck, Cpu } from 'lucide-react';
+import { Award, Users, TrendingUp, Calendar, CheckCircle2, ShieldCheck, Cpu, GraduationCap } from 'lucide-react';
 import { siteData } from '../data/content';
 
 export default function CoachBio({ onOpenBooking }) {
@@ -42,20 +42,24 @@ export default function CoachBio({ onOpenBooking }) {
                 background: 'linear-gradient(180deg, transparent 0%, rgba(12, 33, 51, 0.95) 100%)',
                 padding: '24px 20px 16px 20px'
               }}>
-                <div style={{ display: 'inline-flex', alignItems: 'center', gap: '6px', background: 'rgba(154, 168, 58, 0.25)', border: '1px solid var(--brand)', borderRadius: 'var(--radius-pill)', padding: '2px 10px', fontSize: '0.72rem', color: '#ffffff', fontWeight: 700, marginBottom: '6px' }}>
-                  <ShieldCheck size={12} style={{ color: 'var(--brand)' }} />
-                  MAKAUT '25 Honors (8.15 CGPA)
+                <div style={{ display: 'inline-flex', alignItems: 'center', gap: '6px', background: 'rgba(154, 168, 58, 0.25)', border: '1px solid var(--brand)', borderRadius: 'var(--radius-pill)', padding: '3px 12px', fontSize: '0.74rem', color: '#ffffff', fontWeight: 700, marginBottom: '6px' }}>
+                  <ShieldCheck size={13} style={{ color: 'var(--brand)' }} />
+                  GOVT. MAKAUT B.TECH IT
                 </div>
               </div>
             </div>
 
-            <div style={{ padding: '22px 24px', background: 'var(--ink)', color: '#ffffff', borderTop: '1px solid rgba(255, 255, 255, 0.08)' }}>
-              <div style={{ display: 'flex', justifyContent: 'space-between', alignItems: 'center' }}>
+            <div style={{ padding: '20px 24px', background: 'var(--ink)', color: '#ffffff', borderTop: '1px solid rgba(255, 255, 255, 0.08)' }}>
+              <div style={{ display: 'flex', justifyContent: 'space-between', alignItems: 'center', flexWrap: 'wrap', gap: '12px' }}>
                 <div>
-                  <h3 style={{ color: '#ffffff', fontSize: '1.25rem', marginBottom: '2px' }}>{coach.name}</h3>
-                  <p style={{ color: 'var(--brand)', fontSize: '0.84rem', fontWeight: 700 }}>
+                  <h3 style={{ color: '#ffffff', fontSize: '1.25rem', marginBottom: '2px', fontWeight: 800 }}>{coach.name}</h3>
+                  <p style={{ color: 'var(--brand)', fontSize: '0.84rem', fontWeight: 700, marginBottom: '6px' }}>
                     {coach.title} · YoForex
                   </p>
+                  <div style={{ display: 'inline-flex', alignItems: 'center', gap: '6px', fontSize: '0.74rem', color: '#94a3b8', fontFamily: 'var(--font-mono)' }}>
+                    <GraduationCap size={13} style={{ color: 'var(--brand)' }} />
+                    <span>Govt. MAKAUT B.Tech IT (8.15 CGPA)</span>
+                  </div>
                 </div>
                 <button
                   onClick={onOpenBooking}

@@ -123,7 +123,7 @@ export default function Footer({ onOpenCheckout, onOpenBooking }) {
               </li>
               <li>
                 <a href="#program" className="footer-link" style={{ display: 'flex', alignItems: 'center', gap: '6px' }}>
-                  <span>Yo4x Trade Copier</span>
+                  <span>Trading Terminal Specialist</span>
                 </a>
               </li>
               <li>
@@ -202,7 +202,7 @@ export default function Footer({ onOpenCheckout, onOpenBooking }) {
             © {new Date().getFullYear()} Raj Halder. Full-Stack Engineer &amp; Acting CTO at YoForex.
           </div>
           <div style={{ display: 'flex', alignItems: 'center', gap: '16px' }}>
-            <span>B.Tech in IT (MAKAUT '25, 8.15 CGPA)</span>
+            <span>Govt. MAKAUT B.Tech IT '25 (8.15 CGPA)</span>
             <a 
               href="#top" 
               onClick={scrollToTop} 

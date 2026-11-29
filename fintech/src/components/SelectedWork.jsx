@@ -28,7 +28,7 @@ export default function SelectedWork({ onOpenCaseStudy }) {
   const filteredProjects = projects.filter((project) => {
     if (filter === 'all') return true;
     if (filter === 'crm') return project.id === 'fxtrusts-crm';
-    if (filter === 'trading') return project.id === 'asr-trading-infrastructure' || project.id === 'yo4x-trade-copier';
+    if (filter === 'trading') return project.id === 'asr-trading-infrastructure' || project.id === 'trading-terminal-specialist' || project.id === 'yo4x-trade-copier';
     if (filter === 'ai') return project.id === 'devpilot-ai' || project.id === 'aadhaar-mask-detector';
     return true;
   });

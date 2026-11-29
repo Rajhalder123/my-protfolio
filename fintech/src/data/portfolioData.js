@@ -179,59 +179,67 @@ export const projects = [
     }
   },
   {
-    id: "yo4x-trade-copier",
+    id: "trading-terminal-specialist",
     index: "03",
-    name: "Yo4x / Trade Copier",
-    category: "Trading Technology · Cross-Platform Applications",
-    shortDescription: "Cross-platform trading engine designed to replicate trade executions across master and slave accounts with slippage protection and queue management.",
-    role: "Full-Stack Engineer & Integration Specialist",
-    period: "2026",
+    name: "Trading Terminal Specialist",
+    category: "Trading Technology · Web Trader & Execution Engine",
+    shortDescription: "Institutional-grade browser trading terminal and charting suite featuring 60 FPS multi-timeframe candlestick rendering, instant one-click order execution, live Depth of Market (DOM), and quantitative risk analytics.",
+    role: "Trading Frontend Architect & Performance Engineer",
+    period: "2026 — Present",
     company: "YoForex",
     featured: true,
-    isConfidential: true,
+    isConfidential: false,
     image: "/images/build-trading.webp",
+    liveDemo: "https://webterminal.orrnn.com/",
+    liveDemoLabel: "Launch Live Web Terminal",
     systemFlow: [
-      { step: "Master Signal", desc: "Order open/modify/close event detection" },
-      { step: "Replication Queue", desc: "Redis-backed priority task queue" },
-      { step: "Risk & Lot Sizer", desc: "Equity multiplier and slippage filter" },
-      { step: "Slave Execution", desc: "Synchronous MT5 terminal order dispatch" }
+      { step: "Streaming Quotes & DOM", desc: "Live tick stream, Bid/Ask spreads, and Depth of Market order book" },
+      { step: "Worker Chart Pipeline", desc: "Off-thread tick aggregation & 60 FPS Canvas candlestick rendering" },
+      { step: "One-Click Execution Ticket", desc: "Sub-second order dispatch with dynamic lot sizing and SL/TP guardrails" },
+      { step: "Portfolio & Risk Engine", desc: "Real-time floating P&L ledger, equity tracking, and trade journal analytics" }
     ],
     stack: [
-      "Node.js",
+      "React",
       "TypeScript",
-      "Redis Queue",
-      "MetaTrader 5",
+      "Vite",
+      "HTML5 Canvas",
       "WebSockets",
-      "PostgreSQL",
-      "Docker"
+      "Web Workers",
+      "Zustand",
+      "FIX 4.4",
+      "MetaTrader 5 (MT5)"
     ],
     highlights: [
-      "Architected order replication workflow across open, modify, and close lifecycle events.",
-      "Integrated retry mechanisms and reconciliation logic for orders encountering server slippage.",
-      "Engineered cross-platform connectivity between desktop services, mobile monitoring, and server queues.",
-      "Audited queue throughput to prevent delayed executions during high-impact market news releases."
+      "Architected responsive browser trading terminal matching desktop MetaTrader functionality with zero UI thread freezing.",
+      "Engineered 60 FPS multi-timeframe candlestick chart engine supporting M1 to MN intervals and technical indicator overlays.",
+      "Built one-click trading execution tickets with instantaneous stop-loss/take-profit calculation and server-side validation.",
+      "Developed quantitative trading analytics module computing win rate, profit factor, risk-to-reward, and maximum drawdown."
     ],
     caseStudy: {
-      overview: "Yo4x Trade Copier is a high-speed replication engine that mirrors positions from verified master accounts to hundreds of follower accounts in real time, accounting for differing leverage, equity ratios, and broker spread differences.",
-      businessProblem: "Traditional copy trading solutions suffer from latency-induced slippage, order rejections, and incomplete trade closures when markets surge. The system required an asynchronous queue capable of prioritizing fast exits over new entries.",
+      overview: "As a Trading Terminal Specialist, I engineered the frontend and client architecture of the RTX 5 Web Terminal—a high-performance, browser-based trading application that matches native desktop trading software in speed, responsiveness, and charting capabilities while connecting seamlessly to institutional broker infrastructure.",
+      businessProblem: "Traditional retail forex and CFD trading terminals are heavy desktop executables requiring installation and manual broker server configuration. Delivering a desktop-grade web terminal capable of processing high-frequency tick bursts without frame drops, laggy chart panning, or order execution latency was essential for onboarding modern browser traders.",
       technicalChallenges: [
-        "Maintaining millisecond-level execution parity across disparate broker server pings.",
-        "Reconciling missed orders after network interruptions or transient broker requotes.",
-        "Proportional lot calculation based on fluctuating account equity balances."
+        "Rendering continuous candlestick updates and indicator overlays at 60 FPS during heavy volatility periods (such as NFP or CPI news releases).",
+        "Eliminating main thread blocking caused by parsing thousands of incoming WebSocket tick messages per second.",
+        "Ensuring deterministic order execution and immediate visual confirmation while accounting for broker latency and requotes.",
+        "Synchronizing multi-symbol watchlists, active positions, floating P&L calculations, and margin levels with zero drift."
       ],
       myResponsibilities: [
-        "Implemented the core trade lifecycle handler (order open, lot calculation, order modify, order close).",
-        "Engineered the Redis queue retry mechanism with exponential backoff and dead-letter auditing.",
-        "Built administrative monitoring dashboard for viewing active subscriptions and latency metrics."
+        "Architected the modular trading terminal layout: Market Watch, multi-interval charting canvas, Depth of Market (DOM), and open positions ledger.",
+        "Built the high-performance charting subsystem utilizing HTML5 Canvas and offscreen Web Workers for tick aggregation and candlestick rendering.",
+        "Implemented one-click order execution with instant lot size calculations, stop-loss, and take-profit adjustments.",
+        "Designed and implemented the trade journal analytics suite: win rate, expectancy, profit factor, drawdown tracking, and CSV/PDF export.",
+        "Integrated the browser terminal frontend with backend WebSocket feeds and MT5 bridge endpoints."
       ],
       keyDecisions: [
-        "Prioritized trade close and emergency stop-loss operations in a dedicated high-priority Redis queue ahead of new order placements.",
-        "Implemented idempotent order tags (unique client trade IDs) to prevent duplicate order executions on reconnect."
+        "Offloaded all tick parsing, OHLC aggregation, and indicator calculations to dedicated Web Workers, ensuring the UI thread remains entirely decoupled and smooth at 60 FPS.",
+        "Employed canvas-based batch rendering with dirty-rectangle optimization rather than DOM-based chart elements, drastically reducing memory overhead.",
+        "Implemented optimistic order state updates with rollback guarantees: orders display immediate feedback while awaiting broker server confirmation."
       ],
-      securityReliability: "Slave terminals are authenticated with tokenized keys. Stop-out thresholds automatically sever copy connections if drawdown limits are breached.",
-      testingDeployment: "Validated on multi-account simulated demo grids with simulated latency injection up to 250ms.",
-      outcomes: "Robust copy pipeline achieving sub-50ms queue dispatch times with complete trade reconciliation.",
-      lessonsLearned: "Financial order replication must be strictly idempotent; network packets can and will arrive out of order."
+      securityReliability: "All orders, lot sizes, and margin calculations are strictly validated server-side against MT5 risk parameters. Client sessions are authenticated using secure JWT tokens and encrypted WebSocket channels.",
+      testingDeployment: "Stress-tested with simulated tick floods exceeding 1,000 ticks/sec across 20+ simultaneous currency and commodity pairs. Live production deployment at webterminal.orrnn.com.",
+      outcomes: "Delivered a live, production-grade web trading terminal supporting multiple asset classes (Forex, Crypto, Indices, Commodities) with sub-second order placement and smooth 60 FPS charting.",
+      lessonsLearned: "In high-frequency financial interfaces, UI rendering and data processing must be completely isolated. A slow indicator computation must never delay trade order execution."
     }
   },
   {

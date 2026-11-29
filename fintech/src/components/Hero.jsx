@@ -41,25 +41,6 @@ export default function Hero({ onOpenCheckout }) {
               Engineering institutional CRM portals, ultra-low latency MetaTrader 5 bridges, and resilient cross-border trading infrastructure. Pairing daily production code commits with technical leadership and Acting CTO responsibilities at YoForex.
             </p>
 
-            {/* 4 Parameter Cards */}
-            <div className="hero-meta-grid">
-              <div className="meta-card">
-                <div className="meta-card-label">Current Company</div>
-                <div className="meta-card-value price">YoForex</div>
-              </div>
-              <div className="meta-card">
-                <div className="meta-card-label">Responsibility</div>
-                <div className="meta-card-value">Acting CTO</div>
-              </div>
-              <div className="meta-card">
-                <div className="meta-card-label">MT5 Bridge</div>
-                <div className="meta-card-value">14ms Latency</div>
-              </div>
-              <div className="meta-card">
-                <div className="meta-card-label">Scope</div>
-                <div className="meta-card-value">Global Remote</div>
-              </div>
-            </div>
 
             {/* CTAs */}
             <div className="hero-cta-group">
@@ -88,7 +69,7 @@ export default function Hero({ onOpenCheckout }) {
               </div>
               <div className="trust-item">
                 <Activity size={16} />
-                <span>B.Tech in IT (MAKAUT '25, 8.15 CGPA)</span>
+                <span>Govt. MAKAUT B.Tech IT '25 (8.15 CGPA)</span>
               </div>
             </div>
           </div>
